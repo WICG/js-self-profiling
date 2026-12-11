@@ -330,7 +330,7 @@ Note how `gc`, `script`, and `paint` markers are filtered out in non-isolated co
 
 ## Privacy and Security
 
-Careful consideration must be taken to avoid leaking top level UA work performed on a cross-origin document. UAs must only expose a marker if the responsible document for the work is same-origin with the profiler.
+Careful consideration must be taken to avoid leaking top level UA work performed on a cross-origin document. When work is attributable to a specific document, its marker is exposed only if that document is same-origin with the profiler. Work that is not attributable to a single document, such as engine-wide garbage collection, is instead restricted to cross-origin isolated contexts.
 
 To balance developer utility with privacy protection, markers are conditionally exposed based on security context:
 
@@ -341,7 +341,7 @@ To balance developer utility with privacy protection, markers are conditionally 
 There is a risk to introduce a new source of side channel information through this API. The conditional exposure model mitigates this risk by:
 - Requiring Cross-Origin Isolation for sensitive timing information
 - Limiting non-isolated contexts to style and layout markers, motivated by existing ways to observe that work
-- Ensuring all markers are only exposed when the responsible document is same-origin with the profiler
+- Applying the same-origin check to document-attributable work, while restricting work not attributable to a single document, such as engine-wide garbage collection, to cross-origin isolated contexts
 
 Additional checks may also be required by user agents to implement this feature.
 
@@ -454,8 +454,9 @@ No.
 ` also document what data is identical to data exposed by other features, in the`
 ` same or different contexts.`
 
-There is concern for a class of user agent work that may be shared across origins. Currently only Garbage collection event is concerned by this and may be mitigated by requesting cross-origin isolation.
-Other events are only exposed if the active profiler belongs to the same origin.
+Markers report sampled activity categories. Non-isolated contexts permit only `style` and `layout`; `script`, `gc`, `paint`, and `other` are restricted to cross-origin isolated contexts. Existing DOM APIs and CSSOM allow observation of style and layout work, which motivates the narrower non-isolated exposure without implying identical observability or no additional risk.
+
+For work attributable to a specific document, a marker is exposed only if that document is same-origin with the profiler. Work not attributable to a single document, such as engine-wide garbage collection, is instead restricted to cross-origin isolated contexts. These restrictions mitigate timing-exposure risks but do not resolve all of the outstanding concerns described in [Privacy and Security](#privacy-and-security).
 
 ` 10. Do features in this specification enable new script execution/loading`
 ` mechanisms?`
