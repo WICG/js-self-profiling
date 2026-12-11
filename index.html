@@ -88,6 +88,13 @@
       </section>
     </section>
     <section id="conformance">
+      <p>
+      User agents claiming conformance to this specification MUST implement the
+      <a>capture a marker</a> and <a>filter a marker</a> algorithms as part of
+      <a>take a sample</a>. The optionality of the <a>ProfilerSample.marker</a>
+      dictionary member permits its omission when prescribed by those algorithms;
+      it does not make marker processing optional.
+      </p>
     </section>
     <section>
       <h2>Definitions</h2>
@@ -375,6 +382,24 @@
         <p><dfn>marker</dfn> MUST return the value it was initialized to by the <a>take a sample</a> algorithm, or be absent if no marker was set. The set of marker values that may be exposed is governed by the <a>filter a marker</a> algorithm.</p>
         <p class="note">
         In cross-origin isolated contexts the <a>filter a marker</a> algorithm returns every value in the <a>ProfilerMarker</a> enumeration. In non-isolated contexts it returns only <code>style</code> and <code>layout</code>, so any other marker is suppressed (the <a>marker</a> attribute is absent on the corresponding <a>ProfilerSample</a>).
+        </p>
+        <p class="note">
+        An absent <a>marker</a> means no activity classification was reported, not
+        necessarily that the agent was idle. The <a>capture a marker</a> algorithm
+        can return null because no category applies, because of its same-origin
+        check, or because <a>filter a marker</a> suppresses the candidate. For
+        example, a non-isolated trace containing only script activity can have no
+        markers. Cross-origin isolation does not guarantee that any particular
+        marker will occur.
+        </p>
+        <p class="note">
+        Earlier implementations of the JS Self-Profiling API were deployed
+        without marker support. An entirely unmarked trace alone cannot
+        distinguish such an implementation from an implementation of this
+        specification that exposed no markers for the sampled activity. The
+        presence of the <a>Profiler</a> interface alone does not establish marker
+        support. Consumers cannot infer idle time or lack of browser activity
+        from missing markers, even when every sample lacks a marker.
         </p>
       </section>
       <section data-dfn-for="ProfilerStack" data-link-for="ProfilerStack">
