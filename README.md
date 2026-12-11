@@ -84,7 +84,7 @@ window.addEventListener('load', collectAndSendTrace);
 
 ## Markers Extensions
 
-The API supports optional markers that identify browser activity during sampling. Markers are conditionally exposed based on security context - all markers are available in cross-origin isolated contexts, while only safe markers (`style`, `layout`) are available in regular contexts.
+The markers extension adds a per-sample activity classification that is conditionally exposed based on security context. Cross-origin isolated contexts permit the full marker vocabulary, while non-isolated contexts permit only `style` and `layout`. An absent marker does not imply idle time, and an entirely unmarked trace alone cannot establish whether an implementation supports markers.
 
 See [markers](markers.md) for detailed description of the proposal and [Conditional Markers Exposure](https://github.com/MicrosoftEdge/MSEdgeExplainers/blob/main/ConditionalMarkersExposure/explainer.md) for technical implementation details.
 
@@ -169,4 +169,3 @@ Mozilla's perf.html visualization tool for Firefox profiles or Chrome's trace-vi
 As an illustration, a screenshot below from Mozilla's perf.html project shows the JS stack aggregation and timeline. It is able to show gaps where JavaScript was not executing, areas where there were long running events (red), and an aggregate view of the samples in the selected time range such as the 15 contiguous samples in function 'user.ts' highlighted in the screenshot below.
 
 ![Mozilla's perf.html UI for visualizing Gecko profiles](perf.html.png)
-
