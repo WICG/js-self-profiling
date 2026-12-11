@@ -454,9 +454,7 @@ No.
 ` also document what data is identical to data exposed by other features, in the`
 ` same or different contexts.`
 
-Markers report sampled activity categories. Non-isolated contexts permit only `style` and `layout`; `script`, `gc`, `paint`, and `other` are restricted to cross-origin isolated contexts. Existing DOM APIs and CSSOM allow observation of style and layout work, which motivates the narrower non-isolated exposure without implying identical observability or no additional risk.
-
-For work attributable to a specific document, a marker is exposed only if that document is same-origin with the profiler. Work not attributable to a single document, such as engine-wide garbage collection, is instead restricted to cross-origin isolated contexts. These restrictions mitigate timing-exposure risks but do not resolve all of the outstanding concerns described in [Privacy and Security](#privacy-and-security).
+Markers report sampled activity categories: `style` and `layout` in non-isolated contexts, with `script`, `gc`, `paint`, and `other` additionally permitted in cross-origin isolated contexts. Existing DOM APIs and CSSOM also allow observation of style and layout work, but not necessarily with identical observability. See [Privacy and Security](#privacy-and-security) for document-attribution restrictions, engine-wide GC handling, and outstanding timing-exposure concerns.
 
 ` 10. Do features in this specification enable new script execution/loading`
 ` mechanisms?`
