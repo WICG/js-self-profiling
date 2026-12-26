@@ -161,7 +161,8 @@
         <li>Let <var>sample</var> be a new <a>ProfilerSample</a>.</li>
         <li>Set the <a>ProfilerSample.timestamp</a> property of <var>sample</var> to the <dfn data-cite="!hr-time-2#dfn-current-high-resolution-time">current high resolution time</dfn> relative to the <a>profiling session</a>'s <a>time origin</a>.</li>
         <li>Let <var>stack</var> be the <dfn data-cite="!ECMA-262#execution-context-stack">execution context stack</dfn> associated with the profiling session's <a>agent</a>.</li>
-        <li>Set the <a>ProfilerSample.stackId</a> property of <var>sample</var> to the result of the <a>get a stack ID</a> algorithm on <var>stack</var>.</li>
+        <li>Let <var>stackId</var> be the result of the <a>get a stack ID</a> algorithm on <var>stack</var>.</li>
+        <li>If <var>stackId</var> is not <code>undefined</code>, set the <a>ProfilerSample.stackId</a> property of <var>sample</var> to <var>stackId</var>.</li>
         <li>Let <var>marker</var> be the result of running the <a>capture a marker</a> algorithm given the profiling session's associated <a data-cite="HTML5#environment-settings-object">environment settings object</a>.</li>
         <li>If <var>marker</var> is not null, set the <a>ProfilerSample.marker</a> property of <var>sample</var> to <var>marker</var>.</li>
         <li>Add <var>sample</var> to the <a>ProfilerTrace.samples</a> associated with the session's <a>ProfilerTrace</a>.</li>
@@ -200,7 +201,8 @@
         <li>Let <var>parentId</var> be the result of calling <a>get a stack ID</a> recursively on <var>tail</var>.</li>
         <li>Let <var>frameId</var> be the result of calling <a>get a frame ID</a> on <var>head</var>.</li>
         <li>If <var>frameId</var> is <code>undefined</code>, return <var>parentId</var>.</li>
-        <li>Let <var>profilerStack</var> be a new <a>ProfilerStack</a> with <a>ProfilerStack.frameId</a> equal to <var>frameId</var>, and <a>ProfilerStack.parentId</a> equal to <var>parentId</var>.</a>
+        <li>Let <var>profilerStack</var> be a new <a>ProfilerStack</a> with <a>ProfilerStack.frameId</a> equal to <var>frameId</var>.</li>
+        <li>If <var>parentId</var> is not <code>undefined</code>, set <a>ProfilerStack.parentId</a> of <var>profilerStack</var> to <var>parentId</var>.</li>
         <li>Return the result of running <a>get an element ID</a> on <var>profilerStack</var> and <a>ProfilerTrace.stacks</a>.</li>
       </ol>
       </p>
