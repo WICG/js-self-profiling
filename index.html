@@ -162,15 +162,16 @@
         <li>Set the <a>ProfilerSample.timestamp</a> property of <var>sample</var> to the <dfn data-cite="!hr-time-2#dfn-current-high-resolution-time">current high resolution time</dfn> relative to the <a>profiling session</a>'s <a>time origin</a>.</li>
         <li>Let <var>stack</var> be the <dfn data-cite="!ECMA-262#execution-context-stack">execution context stack</dfn> associated with the profiling session's <a>agent</a>.</li>
         <li>Set the <a>ProfilerSample.stackId</a> property of <var>sample</var> to the result of the <a>get a stack ID</a> algorithm on <var>stack</var>.</li>
-        <li>Let <var>marker</var> be the result of running the <a>capture a marker</a> algorithm given the profiling session's associated <a data-cite="HTML5#environment-settings-object">environment settings object</a>.</li>
+        <li>Let <var>marker</var> be the result of running the <a>capture a marker</a> algorithm given the profiling session.</li>
         <li>If <var>marker</var> is not null, set the <a>ProfilerSample.marker</a> property of <var>sample</var> to <var>marker</var>.</li>
         <li>Add <var>sample</var> to the <a>ProfilerTrace.samples</a> associated with the session's <a>ProfilerTrace</a>.</li>
       </ol>
       <p>
-      To <dfn>capture a marker</dfn> given an <a data-cite="HTML5#environment-settings-object">environment settings object</a> <var>settings</var>, perform the following steps:
+      To <dfn>capture a marker</dfn> given a <a>profiling session</a> <var>session</var>, perform the following steps:
       </p>
       <ol>
-        <li>Let <var>candidateMarker</var> be the <a>ProfilerMarker</a> value that best describes the top-level work the user agent was performing on the profiling session's <a>agent</a> when the sample was taken, or null if none applies.</li>
+        <li>Let <var>settings</var> be the <a data-cite="HTML5#environment-settings-object">environment settings object</a> of <var>session</var>'s <a>realm</a>.</li>
+        <li>Let <var>candidateMarker</var> be the <a>ProfilerMarker</a> value that best describes the top-level work the user agent was performing on <var>session</var>'s <a>agent</a> when the sample was taken, or null if none applies.</li>
         <li>If <var>candidateMarker</var> is null, return null.</li>
         <li>If the work described by <var>candidateMarker</var> was performed for a specific document that is not [= same origin =] with the <a data-cite="HTML5#concept-settings-object-origin">origin</a> of <var>settings</var>, return null.</li>
         <li>Return the result of running <a>filter a marker</a> given <var>candidateMarker</var> and <var>settings</var>.</li>
