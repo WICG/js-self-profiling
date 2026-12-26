@@ -141,7 +141,7 @@
         Profiling sessions MUST begin in the <code>started</code> state.
         </p>
         <p>
-        The UA MAY move a session from <code>started</code> to <code>paused</code>, and from <code>paused</code> to <code>started</code>.
+        The UA MAY move a session from <code>started</code> to <code>paused</code>, and from <code>paused</code> to <code>started</code> if the length of its associated <a>ProfilerTrace.samples</a> is less than its <a>sample buffer size limit</a>.
         </p>
         <p class="note">
         The user agent is RECOMMENDED to pause the sampling of a profiling session if the browsing context is not in the foreground.
@@ -157,7 +157,7 @@
       To <dfn>take a sample</dfn> given a <a>profiling session</a>, perform the following steps:
       </p>
       <ol>
-        <li>If the length of <a>ProfilerTrace.samples</a> is greater than or equal to the <a>sample buffer size limit</a> associated with the profiling session, fire a new event of type <dfn>samplebufferfull</dfn> to the associated <a>Profiler</a>, move the state to <code>stopped</code>, and return.</li>
+        <li>If the length of <a>ProfilerTrace.samples</a> is greater than or equal to the <a>sample buffer size limit</a> associated with the profiling session, move the state to <code>paused</code>, fire a new event of type <dfn>samplebufferfull</dfn> to the associated <a>Profiler</a>, and return.</li>
         <li>Let <var>sample</var> be a new <a>ProfilerSample</a>.</li>
         <li>Set the <a>ProfilerSample.timestamp</a> property of <var>sample</var> to the <dfn data-cite="!hr-time-2#dfn-current-high-resolution-time">current high resolution time</dfn> relative to the <a>profiling session</a>'s <a>time origin</a>.</li>
         <li>Let <var>stack</var> be the <dfn data-cite="!ECMA-262#execution-context-stack">execution context stack</dfn> associated with the profiling session's <a>agent</a>.</li>
